@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludConecta | Adultos Mayores y Accesibilidad</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de navegación entre los 3 segmentos -->
+  <nav class="segment-switcher" aria-label="Vistas por segmento de usuario">
+    <div class="container segment-switcher__inner">
+      <span class="segment-switcher__label">Prototipo SaludConecta:</span>
+      <ul class="segment-switcher__list">
+        <li><a href="./index.html" class="segment-link">1. Jóvenes (Agendamiento)</a></li>
+        <li><a href="./segmento2.html" class="segment-link">2. Cuidadores (Familia)</a></li>
+        <li><a href="./segmento3.html" class="segment-link" aria-current="page">3. Adultos Mayores (Accesible)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Encabezado Inclusivo fiel al wireframe del Segmento 3 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./segmento3.html" class="brand-logo">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false">
+          <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+        </svg>
+        <span>SaludConecta</span>
+      </a>
+
+      <!-- Barra de herramientas WCAG Perceptible y Operable (botones >= 48px) -->
+      <div class="a11y-toolbar" role="toolbar" aria-label="Controles de accesibilidad visual y auditiva">
+        <button type="button" class="btn-a11y-large" id="btn-texto-grande" aria-pressed="false">
+          <strong>A+</strong> Texto grande
+        </button>
+        <button type="button" class="btn-a11y-large" id="btn-alto-contraste" aria-pressed="false">
+          <span aria-hidden="true">◑</span> Alto Contraste
+        </button>
+        <button type="button" class="btn-a11y-large" id="btn-ayuda-pasos" aria-expanded="false" aria-controls="caja-ayuda-pasos">
+          <span aria-hidden="true">?</span> Ayuda paso a paso
+        </button>
+        <button type="button" class="btn-a11y-large" id="btn-escuchar-pantalla">
+          <span aria-hidden="true">🔊</span> Escuchar pantalla
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content seg3-container">
+    <h1 class="sr-only">SaludConecta: Revisión Accesible de Exámenes y Asistente por Voz</h1>
+
+    <!-- Caja desplegable de ayuda paso a paso -->
+    <section id="caja-ayuda-pasos" class="card help-box" hidden aria-label="Ayuda paso a paso">
+      <h2>¿Cómo usar esta pantalla?</h2>
+      <ol>
+        <li><strong>Paso 1:</strong> Toca el botón grande del micrófono para preguntar con tu voz o escribe tu duda.</li>
+        <li><strong>Paso 2:</strong> Lee la explicación sencilla de tu resultado de laboratorio o pulsa <em>"Escuchar explicación en voz alta"</em>.</li>
+        <li><strong>Paso 3:</strong> Si quieres apagar la ayuda automática, usa el interruptor <em>"Activar Asistente IA por Voz"</em>.</li>
+      </ol>
+    </section>
+
+    <!-- Barra de progreso y orientación (Paso 1 de 3: Revisa tus exámenes) -->
+    <nav class="card stepper-card" aria-label="Progreso de atención">
+      <div class="stepper-card__inner">
+        <strong class="stepper-current-title">Paso 1 de 3: Revisa tus exámenes</strong>
+        <ol class="stepper-dots-list">
+          <li class="step-pill active" aria-current="step">
+            <span class="step-circle" aria-hidden="true">●</span> 1: Resultados
+          </li>
+          <li class="step-pill">
+            <span class="step-circle" aria-hidden="true">○</span> 2: Consulta
+          </li>
+          <li class="step-pill">
+            <span class="step-circle" aria-hidden="true">○</span> 3: Seguimiento
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <div id="status-announcer" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Tarjeta 1: MÓDULO DE ASISTENCIA POR VOZ E IA -->
+    <section class="card voice-module-card" aria-labelledby="titulo-modulo-voz">
+      <h2 id="titulo-modulo-voz" class="section-heading">MÓDULO DE ASISTENCIA POR VOZ E IA</h2>
+
+      <div class="voice-grid">
+        <!-- Control táctil amplio para comandos de voz -->
+        <div class="voice-mic-col">
+          <button type="button" class="btn-mic-circle" id="btn-hablar-consultar" aria-pressed="false">
+            <span class="mic-waves" aria-hidden="true">((( 🎙 )))</span>
+            <span class="mic-label">Hablar para buscar / consultar</span>
+          </button>
+        </div>
+
+        <!-- Caja de transcripción editable -->
+        <div class="voice-text-col">
+          <label for="textarea-consulta-voz" class="sr-only">Consulta por voz o texto sobre tu examen médico</label>
+          <textarea id="textarea-consulta-voz" class="large-readable-textarea" rows="3">Explícame qué significa Glucosa 142 mg/dL en mi examen de sangre del 15 de Octubre</textarea>
+        </div>
+      </div>
+
+      <!-- Fila inferior: Switch de autonomía IA + Botón Escuchar explicación -->
+      <div class="voice-footer-controls">
+        <div class="switch-control-group">
+          <button type="button" class="switch-pill-btn" id="btn-switch-ia-voz" role="switch" aria-checked="true">
+            <span class="switch-state-badge" id="badge-switch-ia">ON</span>
+            <span class="switch-knob" aria-hidden="true"></span>
+          </button>
+          <span class="switch-label-text" id="texto-estado-switch-ia">Activar Asistente IA por Voz</span>
+        </div>
+
+        <button type="button" class="btn-secondary btn-min-48" id="btn-escuchar-explicacion">
+          <span aria-hidden="true">🔊</span> Escuchar explicación en voz alta
+        </button>
+      </div>
+    </section>
+
+    <!-- Tarjeta 2: RESULTADO DE LABORATORIO (15 Oct 2026) -->
+    <article class="card lab-result-card" aria-labelledby="titulo-resultado-lab">
+      <h2 id="titulo-resultado-lab" class="section-heading">RESULTADO DE LABORATORIO (15 Oct 2026)</h2>
+
+      <p class="lab-exam-headline">
+        Examen: <strong>Glucosa en ayunas - 142 mg/dL</strong>
+        <span class="alert-status-pill"><span aria-hidden="true">⚠️</span> (Alto / Alerta)</span>
+      </p>
+
+      <button type="button" class="btn-primary-cta btn-min-48" id="btn-explicar-simple" aria-expanded="true" aria-controls="caja-explicacion-simple">
+        <span aria-hidden="true">✨</span> EXPLICAR EN LENGUAJE SIMPLE (FÁCIL DE ENTENDER)
+      </button>
+
+      <div id="caja-explicacion-simple" class="plain-language-box">
+        <p id="parrafo-explicacion-simple">
+          “Tu azúcar está un poco alta (el valor normal es hasta 100 mg/dL). Esto puede significar prediabetes o diabetes. No te asustes, programa una consulta con tu médico para revisar tu alimentación.”
+        </p>
+      </div>
+
+      <div class="lab-footer-action">
+        <button type="button" class="btn-secondary btn-min-48" id="btn-ver-informe-pdf">
+          Ver informe original de laboratorio (PDF)
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SaludConecta · Plataforma accesible bajo estándares WCAG 2.2 AA · Segmento 3: Adultos Mayores</p>
+    </div>
+  </footer>
+</body>
+</html>

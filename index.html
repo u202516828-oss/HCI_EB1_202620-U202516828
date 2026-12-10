@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludConecta | Agendamiento Rápido para Jóvenes</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de navegación entre los 3 segmentos del caso SaludConecta -->
+  <nav class="segment-switcher" aria-label="Vistas por segmento de usuario">
+    <div class="container segment-switcher__inner">
+      <span class="segment-switcher__label">Prototipo SaludConecta:</span>
+      <ul class="segment-switcher__list">
+        <li><a href="./index.html" class="segment-link" aria-current="page">1. Jóvenes (Agendamiento)</a></li>
+        <li><a href="./segmento2.html" class="segment-link">2. Cuidadores (Familia)</a></li>
+        <li><a href="./segmento3.html" class="segment-link">3. Adultos Mayores (Accesible)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Encabezado principal fiel al wireframe del Segmento 1 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false">
+          <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+        </svg>
+        <span>SaludConecta</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#comparador-medicos" class="nav-link active">Citas hoy</a></li>
+          <li><a href="#estado-cita-tiempo-real" class="nav-link">Teleconsulta</a></li>
+          <li><a href="#receta-digital" class="nav-link">Recetas</a></li>
+          <li><a href="#reserva-un-clic" class="nav-link">Pagos</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <a href="#buscador-principal" class="icon-btn" aria-label="Ir al buscador de médicos">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </a>
+          <button type="button" class="icon-btn" id="btn-notificaciones-seg1" aria-label="Notificaciones: 3 recordatorios pendientes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="badge-count" aria-hidden="true">3</span>
+          </button>
+          <a href="#reserva-un-clic" class="account-pill">
+            <span aria-hidden="true">👤</span>
+            <span>Mi Cuenta <strong>(Hola, Juan)</strong></span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content">
+    <h1 class="sr-only">SaludConecta: Agendamiento Rápido y Comparador de Médicos para Jóvenes</h1>
+
+    <!-- Buscador superior y chips de eficiencia (Heurística 7) -->
+    <section class="search-section" id="buscador-principal" aria-label="Búsqueda de médicos y filtros rápidos">
+      <form class="search-form-row" id="form-busqueda-seg1">
+        <div class="search-input-wrap">
+          <label for="input-buscar-doctor" class="sr-only">Buscar doctor, especialidad o síntoma</label>
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="input-buscar-doctor" class="search-input" placeholder="Buscar doctor, especialidad o síntoma...">
+        </div>
+        <button type="submit" class="btn-secondary">Buscar</button>
+      </form>
+
+      <div class="filter-chips" role="group" aria-label="Filtros rápidos">
+        <button type="button" class="chip active" aria-pressed="true" data-chip="Hoy">Hoy</button>
+        <button type="button" class="chip" aria-pressed="false" data-chip="Teleconsulta">Teleconsulta</button>
+        <button type="button" class="chip" aria-pressed="false" data-chip="Menor tarifa">Menor tarifa</button>
+        <button type="button" class="chip" aria-pressed="false" data-chip="Sede más cercana">Sede más cercana</button>
+      </div>
+    </section>
+
+    <!-- Región de estado accesible para lectores de pantalla -->
+    <div id="status-announcer" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Distribución de 3 columnas fiel al wireframe del Segmento 1 -->
+    <div class="grid-seg1-three">
+      <!-- COLUMNA 1: Orientador de Especialidad IA + Últimas consultas -->
+      <div class="seg1-col">
+        <aside class="card ia-card" aria-labelledby="titulo-orientador-ia">
+          <div class="ia-card__header">
+            <h2 id="titulo-orientador-ia" class="card-title-sm">ORIENTADOR DE ESPECIALIDAD IA</h2>
+            <span class="badge-ia" aria-hidden="true">🤖 IA</span>
+          </div>
+
+          <p class="disclaimer-box" role="note">
+            <span aria-hidden="true">⚠️</span> <strong>No reemplaza diagnóstico médico</strong>
+          </p>
+
+          <label for="textarea-sintomas" class="form-label-sm">Describe tus síntomas en lenguaje natural:</label>
+          <textarea id="textarea-sintomas" class="symptoms-textarea" rows="3">Siento dolor de cabeza pulsante hace 2 días y sensibilidad a la luz...</textarea>
+
+          <button type="button" class="btn-secondary full-width" id="btn-analizar-sintomas">
+            Analizar Síntomas con IA
+          </button>
+
+          <div class="ia-suggestion-box" id="box-sugerencia-ia">
+            <p class="ia-suggestion-title">Sugerencia IA:</p>
+            <p class="ia-suggestion-value" id="valor-sugerencia-ia"><strong>Neurología</strong> (92% compatibilidad)</p>
+          </div>
+
+          <!-- Mecanismos de explicabilidad y control manual del usuario -->
+          <div class="ia-controls-stack">
+            <button type="button" class="btn-outline-sm full-width" id="btn-porque-sugerencia" aria-expanded="false" aria-controls="drawer-porque-ia">
+              ¿Por qué esta sugerencia? <span aria-hidden="true">💡</span>
+            </button>
+            <div id="drawer-porque-ia" class="ia-drawer" hidden>
+              <p><strong>Explicabilidad IA:</strong> Las palabras clave <em>"dolor de cabeza pulsante"</em> y <em>"sensibilidad a la luz"</em> coinciden con cuadros de migraña evaluados por Neurología. Puedes cambiar la especialidad libremente.</p>
+            </div>
+
+            <button type="button" class="btn-outline-sm full-width" id="btn-elegir-manual" aria-expanded="false" aria-controls="drawer-manual-ia">
+              Elegir manualmente <span aria-hidden="true">⚙</span>
+            </button>
+            <div id="drawer-manual-ia" class="ia-drawer" hidden>
+              <label for="select-especialidad-manual" class="form-label-sm">Selecciona especialidad directamente:</label>
+              <select id="select-especialidad-manual" class="form-select-sm">
+                <option value="Neurología" selected>Neurología</option>
+                <option value="Medicina General">Medicina General</option>
+                <option value="Oftalmología">Oftalmología</option>
+              </select>
+            </div>
+          </div>
+        </aside>
+
+        <section class="card recent-card" aria-labelledby="titulo-ultimas-consultas">
+          <h2 id="titulo-ultimas-consultas" class="card-title-sm">Mis últimas consultas</h2>
+          <ul class="bullet-list">
+            <li>Med. General</li>
+            <li>Dermatología</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- COLUMNA 2: Comparador de Médicos Disponibles + Reserva en 1 Clic -->
+      <section class="card comparator-card" id="comparador-medicos" aria-labelledby="titulo-comparador-seg1">
+        <h2 id="titulo-comparador-seg1" class="section-heading">
+          Comparador de Médicos Disponibles <span class="sub-count">(2 opciones seleccionadas)</span>
+        </h2>
+
+        <!-- Tarjeta Médico 1 -->
+        <article class="doctor-card selected-doc" id="card-doc-1">
+          <div class="doctor-card__header">
+            <h3 class="doctor-name">Dr. Carlos Mendoza - <span class="doc-esp">Neurología</span></h3>
+          </div>
+          <p class="doctor-meta">Tarjeta de valoración: <span aria-label="5 de 5 estrellas">⭐⭐⭐⭐⭐</span> <strong>(4.9)</strong></p>
+          <p class="doctor-meta">Sede: Sede San Miguel / Teleconsulta</p>
+          <p class="doctor-meta">Tarifa: <strong>S/ 55.00</strong></p>
+
+          <div class="slots-row" role="group" aria-label="Horarios hoy para Dr. Carlos Mendoza">
+            <span class="slots-label">Horarios hoy:</span>
+            <button type="button" class="slot-btn active" aria-pressed="true" data-doctor="Dr. Carlos Mendoza" data-price="55.00" data-time="3:15 PM">3:15 PM</button>
+            <button type="button" class="slot-btn" aria-pressed="false" data-doctor="Dr. Carlos Mendoza" data-price="55.00" data-time="4:30 PM">4:30 PM</button>
+            <button type="button" class="slot-btn" aria-pressed="false" data-doctor="Dr. Carlos Mendoza" data-price="55.00" data-time="5:45 PM">5:45 PM</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta Médico 2 -->
+        <article class="doctor-card" id="card-doc-2">
+          <div class="doctor-card__header">
+            <h3 class="doctor-name">Dra. Sofía Rojas - <span class="doc-esp">Neurología</span></h3>
+          </div>
+          <p class="doctor-meta">Tarjeta de valoración: <span aria-label="4 de 5 estrellas">⭐⭐⭐⭐☆</span> <strong>(4.8)</strong></p>
+          <p class="doctor-meta">Sede: Sede Surco / Teleconsulta</p>
+          <p class="doctor-meta">Tarifa: <strong>S/ 60.00</strong></p>
+
+          <div class="slots-row" role="group" aria-label="Horarios hoy para Dra. Sofía Rojas">
+            <span class="slots-label">Horarios hoy:</span>
+            <button type="button" class="slot-btn" aria-pressed="false" data-doctor="Dra. Sofía Rojas" data-price="60.00" data-time="3:30 PM">3:30 PM</button>
+            <button type="button" class="slot-btn" aria-pressed="false" data-doctor="Dra. Sofía Rojas" data-price="60.00" data-time="4:15 PM">4:15 PM</button>
+            <button type="button" class="slot-btn" aria-pressed="false" data-doctor="Dra. Sofía Rojas" data-price="60.00" data-time="6:00 PM">6:00 PM</button>
+          </div>
+        </article>
+
+        <!-- Etiquetas de modalidad -->
+        <div class="mode-tags" aria-label="Modalidades disponibles">
+          <span class="tag-outline">Teleconsulta inmediata</span>
+          <span class="tag-outline">Sede física + virtual</span>
+        </div>
+
+        <!-- Reserva en 1 Clic con datos guardados (Fitts' Law & Reconocer vs Recordar) -->
+        <div class="one-click-box" id="reserva-un-clic">
+          <div class="one-click-row">
+            <label class="checkbox-inline" for="check-datos-guardados">
+              <input type="checkbox" id="check-datos-guardados" checked>
+              <span class="sr-only">Usar datos personales autoguardados de Juan</span>
+            </label>
+            <button type="button" class="btn-primary-cta full-width" id="btn-reservar-un-clic">
+              <span aria-hidden="true">⭐</span> RESERVAR EN 1 CLIC (Datos guardados) <span class="price-pill" id="precio-reserva-btn">S/ 55.00</span>
+            </button>
+          </div>
+          <p class="one-click-caption" id="texto-confirmacion-cita">Confirmación instantánea con datos de perfil</p>
+        </div>
+      </section>
+
+      <!-- COLUMNA 3: Estado de Cita en Tiempo Real + Receta Digital -->
+      <div class="seg1-col">
+        <section class="card timeline-card" id="estado-cita-tiempo-real" aria-labelledby="titulo-estado-cita">
+          <h2 id="titulo-estado-cita" class="card-title-sm">Estado de mi Cita en Tiempo Real</h2>
+
+          <ol class="vertical-timeline">
+            <li class="v-step done">
+              <span class="v-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Agendada</strong>
+                <span class="v-sub" id="estado-hora-cita">(Confirmada - 3:15 PM)</span>
+              </div>
+            </li>
+            <li class="v-step active" aria-current="step">
+              <span class="v-dot" aria-hidden="true"></span>
+              <div>
+                <strong>En sala de espera virtual</strong>
+                <span class="v-sub">(Turno #2)</span>
+              </div>
+            </li>
+            <li class="v-step">
+              <span class="v-dot" aria-hidden="true"></span>
+              <div>
+                <strong>En consulta</strong>
+              </div>
+            </li>
+            <li class="v-step">
+              <span class="v-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Finalizada</strong>
+                <span class="v-sub">(Receta digital)</span>
+              </div>
+            </li>
+          </ol>
+
+          <button type="button" class="btn-secondary full-width" id="btn-entrar-teleconsulta">
+            Entrar a Teleconsulta (Video) <span aria-hidden="true">📹</span>
+          </button>
+        </section>
+
+        <section class="card prescription-card" id="receta-digital" aria-labelledby="titulo-receta-digital">
+          <h2 id="titulo-receta-digital" class="card-title-sm">Receta & Resumen Digital</h2>
+          <p class="prescription-date">(Última: 12/11)</p>
+          <button type="button" class="btn-secondary full-width" id="btn-ver-receta-pdf">Ver PDF</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SaludConecta · Plataforma accesible bajo estándares WCAG 2.2 AA · Segmento 1: Jóvenes</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludConecta | Gestión Familiar para Cuidadores</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra de navegación entre los 3 segmentos -->
+  <nav class="segment-switcher" aria-label="Vistas por segmento de usuario">
+    <div class="container segment-switcher__inner">
+      <span class="segment-switcher__label">Prototipo SaludConecta:</span>
+      <ul class="segment-switcher__list">
+        <li><a href="./index.html" class="segment-link">1. Jóvenes (Agendamiento)</a></li>
+        <li><a href="./segmento2.html" class="segment-link" aria-current="page">2. Cuidadores (Familia)</a></li>
+        <li><a href="./segmento3.html" class="segment-link">3. Adultos Mayores (Accesible)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Encabezado fiel al wireframe del Segmento 2 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./segmento2.html" class="brand-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false">
+          <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+        </svg>
+        <span>SaludConecta</span>
+      </a>
+
+      <a href="#control-privacidad-seg2" class="btn-outline-header">
+        Privacidad y Permisos <span aria-hidden="true">🔒</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="container main-content">
+    <h1 class="sr-only">SaludConecta: Calendario Unificado y Control Familiar para Cuidadores</h1>
+
+    <!-- Selector de Perfiles Familiares en 1 clic sin cerrar sesión -->
+    <section class="family-bar card" aria-label="Selector rápido de perfiles familiares">
+      <span class="family-bar__label">Perfiles Familiares (1 clic):</span>
+      <div class="family-bar__buttons" role="group" aria-label="Cambiar perfil activo">
+        <button type="button" class="profile-pill" id="btn-perfil-mateo" aria-pressed="false" data-profile="mateo">
+          Mateo - Hijo (8 años)
+        </button>
+        <button type="button" class="profile-pill active" id="btn-perfil-carlos" aria-pressed="true" data-profile="carlos">
+          ✓ Carlos - Padre (74 años)
+        </button>
+        <button type="button" class="profile-pill profile-pill--dashed" id="btn-agregar-perfil">
+          + Agregar perfil
+        </button>
+      </div>
+    </section>
+
+    <div id="status-announcer" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Distribución principal de 2 columnas fiel al wireframe del Segmento 2 -->
+    <div class="grid-seg2">
+      <!-- Columna Izquierda: Organizador de Agenda IA -->
+      <aside class="card ia-card" id="panel-agenda-ia" aria-labelledby="titulo-agenda-ia">
+        <h2 id="titulo-agenda-ia" class="card-title-sm">Organizador de Agenda IA</h2>
+        <div class="ia-center-badge">
+          <span class="badge-ia"><span aria-hidden="true">🤖</span> Sugerido por IA</span>
+        </div>
+
+        <h3 class="ia-agenda-subtitle" id="subtitulo-agenda-ia">Agenda IA - Cuidados de Carlos</h3>
+
+        <ul class="agenda-checklist" id="lista-agenda-ia">
+          <li>
+            <label class="req-check">
+              <input type="checkbox" checked>
+              <span>08:30 AM - Tomar Enalapril (10mg)</span>
+            </label>
+          </li>
+          <li>
+            <span class="agenda-bullet">• 10:00 AM - Cita Dr. Silva (Cardiología)</span>
+          </li>
+          <li>
+            <span class="agenda-bullet">• 04:00 PM - Control de Presión</span>
+          </li>
+        </ul>
+
+        <!-- Panel desplegable para ajustar prioridades -->
+        <div id="drawer-prioridades-seg2" class="ia-drawer" hidden>
+          <label for="select-prioridad-horaria" class="form-label-sm">Preferencia de horarios:</label>
+          <select id="select-prioridad-horaria" class="form-select-sm">
+            <option value="Mañana" selected>Priorizar mañanas (08:00 - 12:00)</option>
+            <option value="Tarde">Priorizar tardes (03:00 - 06:00)</option>
+          </select>
+        </div>
+
+        <div class="ia-controls-stack">
+          <button type="button" class="btn-secondary full-width" id="btn-ajustar-prioridades" aria-expanded="false" aria-controls="drawer-prioridades-seg2">
+            Ajustar Prioridades
+          </button>
+          <button type="button" class="btn-outline-sm full-width" id="btn-rechazar-sugerencia-seg2">
+            Rechazar Sugerencia
+          </button>
+        </div>
+      </aside>
+
+      <!-- Columna Derecha: Calendario Unificado + Control de Privacidad -->
+      <div class="seg2-right-col">
+        <section class="card calendar-card" aria-labelledby="titulo-calendario-unificado">
+          <h2 id="titulo-calendario-unificado" class="section-heading">
+            Calendario Unificado de Cuidados - <span id="nombre-calendario-activo">Carlos P.</span>
+          </h2>
+
+          <!-- Banner de alerta proactiva de dosis -->
+          <div class="dose-alert-bar" id="banner-alerta-dosis" role="region" aria-label="Alerta de medicación próxima">
+            <p class="dose-alert-text" id="texto-alerta-dosis">
+              <span aria-hidden="true">⚠️</span> <strong>ALERTA:</strong> Dosis de Metformina en 1 hora (03:30 PM)
+            </p>
+            <div class="dose-alert-actions">
+              <button type="button" class="btn-primary-cta btn-sm-cta" id="btn-confirmar-toma">Confirmar toma</button>
+              <button type="button" class="btn-secondary btn-sm-sec" id="btn-posponer-toma">Posponer 15 min</button>
+            </div>
+          </div>
+
+          <!-- Tabla semanal intuitiva (Metáfora del mundo real) -->
+          <div class="table-responsive">
+            <table class="weekly-calendar-table">
+              <caption class="sr-only">Calendario semanal de medicamentos y citas médicas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Lunes</th>
+                  <th scope="col">Martes</th>
+                  <th scope="col">Miércoles</th>
+                  <th scope="col">Jueves</th>
+                  <th scope="col">Viernes</th>
+                  <th scope="col">Sábado</th>
+                  <th scope="col">Domingo</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-calendario-semanal">
+                <tr>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 08:30 Enalapril</td>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 08:30 Enalapril</td>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 08:30 Enalapril</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">🩺</span> 10:00 Cardiología</td>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">🩺</span> 10:30 Lab. Control</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 15:30 Metformina</td>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 15:30 Metformina</td>
+                  <td>—</td>
+                  <td class="cal-slot-filled"><span aria-hidden="true">💊</span> 15:30 Metformina</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Barra inferior de Control de Privacidad -->
+        <section class="card privacy-bar" id="control-privacidad-seg2" aria-label="Control de privacidad de datos médicos">
+          <div class="privacy-bar__row">
+            <div class="privacy-bar__info">
+              <span class="privacy-lock" aria-hidden="true">🔒</span>
+              <div>
+                <strong>Control de Privacidad:</strong>
+                <span>Solo médicos autorizados tienen acceso</span>
+              </div>
+            </div>
+            <div class="privacy-bar__actions">
+              <button type="button" class="btn-secondary btn-sm-sec" id="btn-editar-permisos-seg2" aria-expanded="false" aria-controls="drawer-permisos-seg2">
+                Editar Permisos
+              </button>
+              <button type="button" class="btn-secondary btn-sm-sec" id="btn-historial-accesos-seg2" aria-expanded="false" aria-controls="drawer-historial-seg2">
+                Ver Historial de Accesos
+              </button>
+            </div>
+          </div>
+
+          <div id="drawer-permisos-seg2" class="privacy-drawer" hidden>
+            <label class="req-check">
+              <input type="checkbox" checked>
+              <span>Permitir acceso a Cardiología y Medicina Interna</span>
+            </label>
+            <label class="req-check">
+              <input type="checkbox">
+              <span>Compartir exámenes externos con clínicas asociadas</span>
+            </label>
+          </div>
+
+          <div id="drawer-historial-seg2" class="privacy-drawer" hidden>
+            <p class="history-note"><strong>Registro de auditoría:</strong> Dr. Silva (Cardiología) consultó receta vigente hoy a las 09:15 AM.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SaludConecta · Plataforma accesible bajo estándares WCAG 2.2 AA · Segmento 2: Cuidadores</p>
+    </div>
+  </footer>
+</body>
+</html>
